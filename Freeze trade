@@ -1,0 +1,124 @@
+-- Rayfield Loader
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+-- Window
+local Window = Rayfield:CreateWindow({
+   Name = "Maya Script Hub",
+   LoadingTitle = "Loading Hub...",
+   LoadingSubtitle = "Rayfield UI",
+   ConfigurationSaving = {
+      Enabled = false
+   },
+   Discord = {
+      Enabled = false
+   },
+   KeySystem = false
+})
+
+-- Tabs
+local MainTab = Window:CreateTab("Main", 4483362458)
+local PlayerTab = Window:CreateTab("Player", 4483362458)
+local MiscTab = Window:CreateTab("Misc", 4483362458)
+
+-- SERVICES
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UIS = game:GetService("UserInputService")
+
+--------------------------------------------------
+-- MAIN TAB
+--------------------------------------------------
+
+MainTab:CreateButton({
+   Name = "Print Hello",
+   Callback = function()
+      print("Hello from Script Hub")
+   end
+})
+
+MainTab:CreateToggle({
+   Name = "Chat Command System",
+   CurrentValue = false,
+   Callback = function(Value)
+      _G.ChatCommands = Value
+   end
+})
+
+--------------------------------------------------
+-- PLAYER TAB
+--------------------------------------------------
+
+PlayerTab:CreateSlider({
+   Name = "WalkSpeed",
+   Range = {16,100},
+   Increment = 1,
+   CurrentValue = 16,
+   Callback = function(Value)
+      LocalPlayer.Character.Humanoid.WalkSpeed = Value
+   end
+})
+
+PlayerTab:CreateSlider({
+   Name = "JumpPower",
+   Range = {50,150},
+   Increment = 1,
+   CurrentValue = 50,
+   Callback = function(Value)
+      LocalPlayer.Character.Humanoid.JumpPower = Value
+   end
+})
+
+PlayerTab:CreateButton({
+   Name = "Reset Character",
+   Callback = function()
+      LocalPlayer.Character:BreakJoints()
+   end
+})
+
+--------------------------------------------------
+-- MISC TAB
+--------------------------------------------------
+
+MiscTab:CreateButton({
+   Name = "Rejoin Server",
+   Callback = function()
+      game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer)
+   end
+})
+
+MiscTab:CreateButton({
+   Name = "Copy Discord Link",
+   Callback = function()
+      setclipboard("https://discord.gg/example")
+   end
+})
+
+--------------------------------------------------
+-- CHAT COMMAND SYSTEM
+--------------------------------------------------
+
+LocalPlayer.Chatted:Connect(function(msg)
+
+   if _G.ChatCommands then
+
+      if msg == "1" then
+         print("Command 1 Triggered")
+      end
+
+      if msg == "2" then
+         print("Command 2 Confirmed")
+      end
+
+   end
+
+end)
+
+--------------------------------------------------
+-- NOTIFICATION
+--------------------------------------------------
+
+Rayfield:Notify({
+   Title = "Script Hub Loaded",
+   Content = "Rayfield GUI successfully loaded",
+   Duration = 5
+})
